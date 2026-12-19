@@ -1,0 +1,1618 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+}
+body {
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  color: #fff;
+}
+#game-container {
+  width: 100%;
+  max-width: 800px;
+  height: 100vh;
+  max-height: 480px;
+  background: #2b3040;
+  border: 4px solid #444;
+  position: relative;
+  overflow: hidden;
+}
+.screen {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+.screen.active {
+  display: flex;
+  flex-direction: column;
+}
+/* TITLE SCREEN */
+.title-bg {
+  flex: 1;
+  background-color: #5d4a7a;
+  background-image: url('assets/background/title.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.title-overlay {
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.logo-text {
+  font-size: 3.2rem;
+  color: #d62828;
+  text-shadow: 3px 3px 0 #1d3557, -2px -2px 0 #fff;
+  letter-spacing: 2px;
+}
+.logo-text span {
+  color: #2b2d42;
+}
+.version-text {
+  background: rgba(0, 0, 0, 0.65);
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+.menu-box {
+  background: rgba(43, 37, 56, 0.92);
+  border: 4px solid #d62828;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 210px;
+}
+.menu-btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.1rem;
+  text-align: left;
+  padding: 6px;
+  cursor: pointer;
+}
+.menu-btn:hover {
+  background: #d62828;
+}
+/* STARTER SCREEN */
+.starter-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.7fr 1.6fr;
+  height: 100%;
+  background-color: #3a3f52;
+  background-image: url('assets/background/starter.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 8px;
+  gap: 8px;
+}
+.starter-detail {
+  background: rgba(233, 236, 239, 0.48);
+  color: #111;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.dex-no {
+  align-self: flex-start;
+  background: #333;
+  color: #fff;
+  padding: 2px 6px;
+  font-weight: bold;
+}
+.type-badge {
+  color: #fff;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin: 4px 0;
+  text-shadow: 1px 1px 0 #000;
+}
+.type-ELECTR { background: #f4a261; color: #000; text-shadow: none; }
+.type-FIRE   { background: #e63946; }
+.type-WATER  { background: #457b9d; }
+.type-GRASS  { background: #2a9d8f; }
+.type-BUG    { background: #8ac926; color: #000; text-shadow: none; }
+.stat-info {
+  font-size: 0.8rem;
+  text-align: center;
+  margin: 6px 0;
+  font-weight: bold;
+}
+.move-preview {
+  width: 100%;
+  background: rgba(173, 181, 189, 0.85);
+  padding: 6px;
+  font-size: 0.8rem;
+  border-radius: 4px;
+}
+.starter-party {
+  background: rgba(43, 37, 56, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px;
+}
+.party-slot {
+  width: 48px;
+  height: 48px;
+  background: #495057;
+  border: 2px solid #adb5bd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+.party-slot.filled {
+  background: #ffd166;
+  border-color: #fff;
+  cursor: pointer;
+}
+.action-btn {
+  width: 100%;
+  padding: 8px 4px;
+  background: #2a9d8f;
+  color: #fff;
+  border: 2px solid #fff;
+  font-weight: bold;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.action-btn:disabled {
+  background: #555;
+  cursor: not-allowed;
+}
+.starter-box {
+  background: rgba(206, 212, 218, 0.38);
+  color: #111;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+}
+.box-title {
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+.box-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  flex: 1;
+}
+.grid-cell {
+  background: rgba(173, 181, 189, 0.85);
+  border: 2px solid #6c757d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: 1.8rem;
+}
+.grid-cell.unlocked {
+  background: #fff;
+  cursor: pointer;
+}
+.grid-cell.selected {
+  border: 3px solid #d62828;
+  background: #fff3cd;
+}
+.grid-cell.locked {
+  color: #495057;
+  background: rgba(73, 80, 87, 0.85);
+}
+.cost-num {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+/* RENDER GAMBAR PIXEL ART */
+img {
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+.sprite-preview-img {
+  width: 88px;
+  height: 88px;
+  margin: 6px 0;
+}
+.slot-img {
+  width: 40px;
+  height: 40px;
+}
+.grid-img {
+  width: 48px;
+  height: 48px;
+}
+.pokemon-sprite-img {
+  width: 104px;
+  height: 104px;
+  margin-bottom: 6px;
+}
+.player-flip {
+  transform: scaleX(-1);
+}
+/* OVERLAY SPRITE EFEK SKILL DI ATAS POKEMON */
+.skill-fx-img {
+  position: absolute;
+  bottom: 4px;
+  width: 128px;
+  height: 128px;
+  pointer-events: none;
+  z-index: 6;
+}
+/* BATTLE ARENA */
+.battle-field {
+  flex: 1;
+  background-color: #52b788;
+  background-image: url('assets/background/battle.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+}
+.screen-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 7;
+}
+.flash-active {
+  animation: flashAnim 0.35s ease-out;
+}
+@keyframes flashAnim {
+  0%   { opacity: 0.55; }
+  100% { opacity: 0; }
+}
+.top-hud {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  text-align: right;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-shadow: 2px 2px 0 #000;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 4px 8px;
+  border-radius: 4px;
+  z-index: 4;
+}
+.hud-box {
+  background: rgba(43, 45, 66, 0.92);
+  border: 3px solid #edf2f4;
+  padding: 6px 10px;
+  width: 210px;
+  position: absolute;
+  z-index: 4;
+}
+.enemy-hud {
+  top: 14px;
+  left: 14px;
+}
+.player-hud {
+  bottom: 14px;
+  right: 14px;
+}
+.hud-top {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+.hp-bar-wrap {
+  width: 100%;
+  height: 10px;
+  background: #444;
+  border: 1px solid #fff;
+}
+.hp-bar {
+  width: 100%;
+  height: 100%;
+  background: #38b000;
+  transition: width 0.3s;
+}
+.hp-text {
+  font-size: 0.8rem;
+  text-align: right;
+  margin-top: 2px;
+}
+.exp-bar-wrap {
+  width: 100%;
+  height: 5px;
+  background: #222;
+  margin-top: 4px;
+}
+.exp-bar {
+  width: 0%;
+  height: 100%;
+  background: #00b4d8;
+  transition: width 0.3s;
+}
+.platform {
+  width: 120px;
+  height: 30px;
+  background: transparent;
+  border: none;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 2;
+}
+.enemy-platform {
+  top: 105px;
+  right: 155px;
+}
+.player-platform {
+  bottom: 18px;
+  left: 170px;
+}
+/* ANIMASI LUNGE (MAJU MENYERANG) & GETAR (TERKENA HIT) */
+.lunge-player {
+  animation: lungePlayer 0.35s ease-out;
+}
+@keyframes lungePlayer {
+  0%   { transform: scaleX(-1) translate(0, 0); }
+  45%  { transform: scaleX(-1) translate(-34px, -22px); }
+  100% { transform: scaleX(-1) translate(0, 0); }
+}
+.lunge-enemy {
+  animation: lungeEnemy 0.35s ease-out;
+}
+@keyframes lungeEnemy {
+  0%   { transform: translate(0, 0); }
+  45%  { transform: translate(-34px, 22px); }
+  100% { transform: translate(0, 0); }
+}
+.hit-anim {
+  animation: shake 0.35s;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); filter: brightness(1); }
+  25% { transform: translateX(-10px); filter: brightness(2.0); }
+  50% { transform: translateX(10px); filter: brightness(0.6); }
+  75% { transform: translateX(-6px); filter: brightness(1.6); }
+}
+.player-flip.hit-anim {
+  animation: shakeFlip 0.35s;
+}
+@keyframes shakeFlip {
+  0%, 100% { transform: scaleX(-1) translateX(0); filter: brightness(1); }
+  25% { transform: scaleX(-1) translateX(-10px); filter: brightness(2.0); }
+  50% { transform: scaleX(-1) translateX(10px); filter: brightness(0.6); }
+  75% { transform: scaleX(-1) translateX(-6px); filter: brightness(1.6); }
+}
+/* PANEL BAWAH */
+.battle-bottom {
+  height: 120px;
+  background: #1d202b;
+  border-top: 4px solid #d62828;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  padding: 8px;
+  gap: 8px;
+}
+.dialog-box {
+  background: #2b3040;
+  border: 2px solid #8d99ae;
+  padding: 10px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.command-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.command-grid button {
+  background: #edf2f4;
+  color: #1d202b;
+  border: 2px solid #8d99ae;
+  font-weight: bold;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.command-grid button:hover {
+  background: #ffd166;
+}
+.hidden {
+  display: none !important;
+}
+/* MODAL REWARD, PARTY & PILIH MUSUH */
+.modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.84);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.modal-content {
+  background: #2b2d42;
+  border: 4px solid #ffd166;
+  padding: 14px;
+  text-align: center;
+  width: 92%;
+  max-height: 92%;
+  overflow-y: auto;
+}
+.reward-cards,
+.party-switch-list,
+.enemy-select-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.reward-card,
+.switch-card,
+.enemy-card {
+  background: #edf2f4;
+  color: #111;
+  border: 2px solid #d62828;
+  padding: 8px 4px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.82rem;
+}
+.reward-card:hover,
+.switch-card:hover:not(:disabled),
+.enemy-card:hover {
+  background: #ffd166;
+}
+.switch-card.active-mon {
+  border-color: #2a9d8f;
+  background: #d8f3dc;
+}
+.switch-card:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* TAMBAHAN BIOME & PEMILIHAN BACKGROUND */
+.biome-badge-title {
+  margin-top: 10px;
+  background: rgba(29, 53, 87, 0.85);
+  border: 2px solid #ffd166;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  border-radius: 4px;
+}
+.secondary-btn {
+  background: #457b9d !important;
+  margin-bottom: 4px;
+}
+.bg-select-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.bg-card {
+  background: #edf2f4;
+  color: #111;
+  border: 3px solid #6c757d;
+  padding: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.82rem;
+}
+.bg-card:hover {
+  background: #ffd166;
+}
+.bg-card.active-bg {
+  border-color: #d62828;
+  background: #fff3cd;
+}
+.bg-thumb {
+  width: 100%;
+  height: 64px;
+  object-fit: cover;
+  border: 1px solid #333;
+  margin-bottom: 4px;
+}
+
+
+/* ==========================================================
+   UPGRADE UI HUD, DIALOG, INTRO & TANGKAP KHAS POKEROGUE
+   ========================================================== */
+.top-hud {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  text-align: right;
+  font-weight: bold;
+  font-size: 1.05rem;
+  color: #fff;
+  text-shadow: 2px 2px 0 #1e2230, -1px -1px 0 #1e2230;
+  background: transparent;
+  padding: 2px 6px;
+  z-index: 4;
+  line-height: 1.25;
+}
+.top-hud-money { color: #fef08a; }
+
+/* HUD MIRING KHAS POKEROGUE */
+.pr-hud {
+  position: absolute;
+  display: flex;
+  align-items: stretch;
+  z-index: 5;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+.pr-enemy-hud {
+  top: 16px;
+  left: 0;
+  transform: translateX(0);
+}
+.pr-enemy-hud.hud-hidden {
+  transform: translateX(-120%);
+  opacity: 0;
+}
+.pr-player-hud {
+  bottom: 12px;
+  right: 0;
+  transform: translateX(0);
+}
+.pr-player-hud.hud-hidden {
+  transform: translateX(120%);
+  opacity: 0;
+}
+.pr-hud-body {
+  background: linear-gradient(180deg, #4b4754 0%, #36333d 100%);
+  border-top: 3px solid #d1d5db;
+  border-bottom: 3px solid #18181b;
+  color: #fff;
+  padding: 5px 12px;
+  min-width: 225px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.55);
+}
+.pr-enemy-hud .pr-hud-body {
+  border-right: 3px solid #18181b;
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 0% 100%);
+  padding-right: 22px;
+}
+.pr-player-hud .pr-hud-body {
+  border-left: 3px solid #d1d5db;
+  clip-path: polygon(6% 0, 100% 0, 100% 100%, 0% 100%);
+  padding-left: 22px;
+  min-width: 245px;
+}
+
+/* Lencana Pokéball Status Tangkap */
+.pr-hud-side-badge {
+  background: #6b7280;
+  border-top: 3px solid #d1d5db;
+  border-bottom: 3px solid #18181b;
+  border-right: 3px solid #d1d5db;
+  width: 34px;
+  margin-left: -12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(28% 0, 100% 0, 72% 100%, 0% 100%);
+}
+.caught-pokeball-icon {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: transparent;
+}
+.caught-pokeball-icon.is-caught {
+  background: radial-gradient(circle, #fff 25%, #ef4444 30%);
+  border-color: #111;
+}
+
+/* Lencana Tipe Elemen di HUD Pemain */
+.pr-type-emblem {
+  width: 36px;
+  margin-right: -12px;
+  background: #3b82f6;
+  border-top: 3px solid #bfdbfe;
+  border-bottom: 3px solid #1e3a8a;
+  border-left: 3px solid #bfdbfe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  z-index: 2;
+  clip-path: polygon(25% 0, 100% 0, 75% 100%, 0% 100%);
+}
+
+.pr-hud-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: 0.95rem;
+  text-shadow: 1.5px 1.5px 0 #111;
+  margin-bottom: 4px;
+}
+.gender-m {
+  color: #60a5fa;
+  margin-left: 3px;
+}
+.pr-lv {
+  color: #f3f4f6;
+  font-size: 0.9rem;
+}
+
+/* BAR HP */
+.pr-hp-row {
+  display: flex;
+  align-items: center;
+  background: #1f2937;
+  border: 2px solid #9ca3af;
+  border-radius: 3px;
+  padding: 1px 3px;
+  gap: 4px;
+}
+.pr-hp-tag {
+  color: #4ade80;
+  font-weight: bold;
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+}
+.pr-hp-track {
+  flex: 1;
+  height: 8px;
+  background: #111827;
+  overflow: hidden;
+}
+.pr-hp-fill {
+  width: 100%;
+  height: 100%;
+  background: #22c55e;
+  transition: width 0.35s ease, background-color 0.35s ease;
+}
+.pr-hp-num {
+  text-align: right;
+  font-size: 0.88rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-top: 2px;
+  text-shadow: 1.5px 1.5px 0 #111;
+}
+
+/* BAR EXP */
+.pr-exp-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+.pr-exp-tag {
+  color: #38bdf8;
+  font-size: 0.68rem;
+  font-weight: bold;
+}
+.pr-exp-track {
+  flex: 1;
+  height: 5px;
+  background: #111827;
+  border: 1px solid #64748b;
+}
+.pr-exp-fill {
+  width: 0%;
+  height: 100%;
+  background: #38bdf8;
+  transition: width 0.35s ease;
+}
+
+/* KOTAK DIALOG MERAH-BIRU TUA POKEROGUE */
+.battle-bottom {
+  height: 122px;
+  background: #2b2638;
+  border-top: 4px solid #dc2626;
+  box-shadow: inset 0 2px 0 #f87171;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  padding: 8px 10px;
+  gap: 8px;
+}
+.dialog-box {
+  background: #322c40;
+  border: 3px solid #dc2626;
+  outline: 2px solid #18181b;
+  border-radius: 4px;
+  padding: 10px 12px;
+  color: #f8fafc;
+  font-size: 1rem;
+  font-weight: bold;
+  line-height: 1.45;
+  text-shadow: 2px 2px 0 #18181b;
+  display: flex;
+  align-items: center;
+}
+.command-grid {
+  background: #322c40;
+  border: 3px solid #dc2626;
+  outline: 2px solid #18181b;
+  border-radius: 4px;
+  padding: 6px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.command-grid button {
+  background: #433c54;
+  color: #fff;
+  border: 2px solid #6d6485;
+  font-weight: bold;
+  font-size: 0.85rem;
+  text-shadow: 1px 1px 0 #111;
+  cursor: pointer;
+}
+.command-grid button:hover {
+  background: #dc2626;
+  border-color: #fef08a;
+}
+.switch-prompt-grid {
+  grid-template-columns: 1fr;
+}
+.cursor-opt {
+  text-align: left;
+  padding-left: 14px;
+  font-size: 1rem !important;
+}
+
+/* ==========================================================
+   ANIMASI INTRO MASUK ARENA & TRAINER LEMPAR BOLA
+   ========================================================== */
+.trainer-sprite-img {
+  width: 112px;
+  height: 112px;
+  position: absolute;
+  bottom: -4px;
+  left: -10px;
+  z-index: 3;
+}
+.enemy-slide-in {
+  animation: enemySlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes enemySlideIn {
+  0%   { transform: translateX(260px); opacity: 0.2; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+.trainer-slide-in {
+  animation: trainerSlideIn 0.55s ease-out forwards;
+}
+@keyframes trainerSlideIn {
+  0%   { transform: translateX(-220px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+.trainer-slide-out {
+  animation: trainerSlideOut 0.45s ease-in forwards;
+}
+@keyframes trainerSlideOut {
+  0%   { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(-240px); opacity: 0; }
+}
+.player-pop-out {
+  animation: playerPopOut 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes playerPopOut {
+  0%   { transform: scaleX(-1) scale(0.1); filter: brightness(3); opacity: 0; }
+  60%  { transform: scaleX(-1) scale(1.15); filter: brightness(1.8); opacity: 1; }
+  100% { transform: scaleX(-1) scale(1); filter: brightness(1); opacity: 1; }
+}
+
+/* ==========================================================
+   ANIMASI LEMPAR & GOYANG POKÉBALL SAAT MENANGKAP MUSUH
+   ========================================================== */
+.catch-ball-img {
+  width: 34px;
+  height: 34px;
+  position: absolute;
+  bottom: 18px;
+  z-index: 6;
+}
+.ball-throw-arc {
+  animation: ballThrowArc 0.65s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+@keyframes ballThrowArc {
+  0%   { transform: translate(-220px, 110px) rotate(0deg) scale(0.7); opacity: 1; }
+  50%  { transform: translate(-100px, -65px) rotate(360deg) scale(1.15); opacity: 1; }
+  100% { transform: translate(0px, -14px) rotate(720deg) scale(1); opacity: 1; }
+}
+.enemy-sucked-in {
+  animation: enemySuckedIn 0.35s ease-in forwards;
+}
+@keyframes enemySuckedIn {
+  0%   { transform: scale(1); filter: brightness(1); opacity: 1; }
+  50%  { transform: scale(0.5) translateY(-14px); filter: brightness(3) hue-rotate(-50deg); opacity: 0.9; }
+  100% { transform: scale(0.05) translateY(-18px); filter: brightness(4); opacity: 0; }
+}
+.enemy-break-out {
+  animation: enemyBreakOut 0.35s ease-out forwards;
+}
+@keyframes enemyBreakOut {
+  0%   { transform: scale(0.1); filter: brightness(3); opacity: 0; }
+  100% { transform: scale(1); filter: brightness(1); opacity: 1; }
+}
+.ball-drop-ground {
+  animation: ballDropGround 0.32s ease-in forwards;
+}
+@keyframes ballDropGround {
+  0%   { transform: translate(0px, -14px); }
+  65%  { transform: translate(0px, 4px); }
+  85%  { transform: translate(0px, -3px); }
+  100% { transform: translate(0px, 2px); }
+}
+.ball-wobble {
+  animation: ballWobble 0.45s ease-in-out;
+}
+@keyframes ballWobble {
+  0%, 100% { transform: translate(0px, 2px) rotate(0deg); }
+  25%      { transform: translate(-6px, 2px) rotate(-24deg); }
+  75%      { transform: translate(6px, 2px) rotate(24deg); }
+}
+.catch-stars {
+  position: absolute;
+  bottom: 42px;
+  color: #fde047;
+  font-size: 1.15rem;
+  font-weight: bold;
+  text-shadow: 1px 1px 0 #000;
+  z-index: 7;
+  animation: starsPop 0.6s ease-out forwards;
+}
+@keyframes starsPop {
+  0%   { transform: scale(0.4) translateY(8px); opacity: 0; }
+  50%  { transform: scale(1.25) translateY(-6px); opacity: 1; }
+  100% { transform: scale(1) translateY(-10px); opacity: 0; }
+}
+
+/* ==========================================================
+   LAYAR POKÉMON INFO «STATUS» & PROFIL TRAINER BEBAS
+   ========================================================== */
+.info-mini-btn {
+  margin-top: 8px;
+  background: #1d4ed8;
+  font-size: 0.78rem;
+  padding: 6px;
+}
+.trainer-input {
+  width: 90%;
+  padding: 8px 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: 3px solid #ffd166;
+  background: #1e2230;
+  color: #fff;
+  text-align: center;
+  border-radius: 4px;
+}
+.party-card-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.party-info-subbtn {
+  background: #2563eb;
+  color: #fff;
+  border: 2px solid #93c5fd;
+  padding: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.party-info-subbtn:hover {
+  background: #1d4ed8;
+}
+
+/* JENDELA UTAMA POKÉMON INFO */
+.pk-summary-window {
+  width: 96%;
+  height: 94%;
+  background: #474452;
+  border: 4px solid #18181b;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px #9ca3af;
+}
+.pk-summary-header {
+  background: #232129;
+  border-bottom: 3px solid #2dd4bf;
+  padding: 6px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pk-summary-title {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 2px 2px 0 #000;
+}
+.pk-tab-arrows {
+  color: #2dd4bf;
+  margin-left: 8px;
+}
+.pk-tab-switch {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.pk-tab-btn {
+  background: #3f3c4a;
+  color: #cbd5e1;
+  border: 2px solid #64748b;
+  padding: 3px 8px;
+  font-size: 0.72rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.pk-tab-btn.active {
+  background: #0d9488;
+  color: #fff;
+  border-color: #5eead4;
+}
+.pk-close-x {
+  background: #dc2626;
+  color: #fff;
+  border: 2px solid #fca5a5;
+  padding: 2px 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.pk-summary-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 0.85fr 1.45fr;
+  gap: 8px;
+  padding: 8px;
+  overflow-y: auto;
+}
+
+/* PANEL KIRI: KARTU SPRITE & LEVEL */
+.pk-left-pane {
+  background: repeating-linear-gradient(
+    0deg,
+    #e5e7eb,
+    #e5e7eb 3px,
+    #d1d5db 3px,
+    #d1d5db 6px
+  );
+  border: 3px solid #9ca3af;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  color: #111;
+}
+.pk-dex-ribbon {
+  background: #6b7280;
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.9rem;
+  padding: 3px 14px 3px 8px;
+  align-self: flex-start;
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0% 100%);
+  text-shadow: 1px 1px 0 #000;
+}
+.pk-candy-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: #1f2937;
+}
+.pk-candy-icon {
+  width: 22px;
+  height: 22px;
+}
+.pk-sprite-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pk-summary-sprite {
+  width: 112px;
+  height: 112px;
+}
+.pk-name-bar {
+  background: #6b7280;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 4px 10px;
+  text-shadow: 1.5px 1.5px 0 #111;
+  border-top: 2px solid #9ca3af;
+}
+.pk-level-bar {
+  background: #f3f4f6;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 2px solid #9ca3af;
+  font-weight: bold;
+}
+.pk-mini-ball {
+  width: 18px;
+  height: 18px;
+}
+.pk-lv-text {
+  color: #1f2937;
+  font-size: 0.95rem;
+}
+.pk-gender-icon {
+  color: #2563eb;
+  font-size: 1.05rem;
+}
+
+/* PANEL KANAN: PROFILE, ABILITY, TRAINER MEMO */
+.pk-right-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+.pk-section-tag {
+  background: #6b7280;
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.8rem;
+  padding: 2px 18px 2px 8px;
+  align-self: flex-start;
+  clip-path: polygon(0 0, 92% 0, 100% 100%, 0% 100%);
+  text-shadow: 1px 1px 0 #111;
+  letter-spacing: 0.5px;
+}
+.pk-profile-card,
+.pk-ability-card,
+.pk-memo-card {
+  background: #f8fafc;
+  border: 2px solid #9ca3af;
+  border-radius: 3px;
+  padding: 6px 10px;
+  color: #1f2937;
+  font-weight: bold;
+  font-size: 0.86rem;
+  line-height: 1.38;
+}
+.pk-ot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.pk-label-grey {
+  color: #6b7280;
+  margin-right: 3px;
+}
+.pk-ot-name {
+  color: #2563eb;
+}
+.pk-edit-ot-btn {
+  background: #e2e8f0;
+  border: 1px solid #94a3b8;
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  margin-left: 4px;
+}
+.pk-edit-ot-btn:hover {
+  background: #fde047;
+}
+.pk-type-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pk-ability-title {
+  color: #111827;
+  font-size: 0.92rem;
+  margin-bottom: 2px;
+}
+.pk-ability-desc {
+  color: #374151;
+  font-size: 0.8rem;
+  font-weight: normal;
+}
+.pk-nature-red,
+.pk-loc-red {
+  color: #dc2626;
+}
+
+
+/* ==========================================================
+   UPGRADE 15 ITEM PASIF ACAK & REROLL TIER KHAS POKÉROGUE
+   ========================================================== */
+.reward-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.reroll-btn {
+  background: #eab308;
+  color: #111;
+  border: 2px solid #fef08a;
+  padding: 4px 10px;
+  font-weight: bold;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.reroll-btn:hover:not(:disabled) {
+  background: #facc15;
+}
+.reroll-btn:disabled {
+  background: #52525b;
+  color: #a1a1aa;
+  border-color: #71717a;
+  cursor: not-allowed;
+}
+.reward-card {
+  position: relative;
+  padding-top: 18px;
+  min-height: 112px;
+  justify-content: space-between;
+}
+.tier-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  font-size: 0.65rem;
+  padding: 1px 4px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.tier-COMMON { background: #64748b; }
+.tier-GREAT  { background: #2563eb; }
+.tier-ULTRA  { background: #d97706; }
+.tier-ROGUE  { background: #dc2626; }
+.tier-MASTER { background: #7c3aed; }
+.item-icon-big {
+  font-size: 1.65rem;
+  margin: 4px 0;
+}
+.active-items-strip {
+  position: absolute;
+  top: 66px;
+  left: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 240px;
+  z-index: 4;
+}
+.held-badge {
+  background: rgba(24, 24, 27, 0.85);
+  border: 1.5px solid #fbbf24;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.72rem;
+  color: #fef08a;
+  font-weight: bold;
+}
+
+.type-FIGHTING { background: #c2410c; color: #fff; }
+
+
+/* ==========================================================
+   SMOOTH 4-FRAME SKILL ANIMATION TIMING
+   ========================================================== */
+.lunge-player {
+  animation: smoothLungePlayer 0.72s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+.lunge-enemy {
+  animation: smoothLungeEnemy 0.72s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+.hit-anim {
+  animation: smoothHitFlash 0.65s ease-in-out !important;
+}
+.skill-fx {
+  width: 96px !important;
+  height: 96px !important;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 6;
+  transition: transform 0.18s ease-out;
+}
+@keyframes smoothLungePlayer {
+  0%   { transform: translate(0, 0) scale(1); }
+  30%  { transform: translate(-8px, 4px) scale(0.96); }
+  58%  { transform: translate(34px, -18px) scale(1.08); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes smoothLungeEnemy {
+  0%   { transform: translate(0, 0) scale(1); }
+  30%  { transform: translate(8px, -4px) scale(0.96); }
+  58%  { transform: translate(-34px, 18px) scale(1.08); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes smoothHitFlash {
+  0%, 100% { filter: brightness(1); transform: translateX(0); }
+  20%      { filter: brightness(2.2); transform: translateX(-6px); }
+  45%      { filter: brightness(0.7); transform: translateX(6px); }
+  70%      { filter: brightness(1.8); transform: translateX(-4px); }
+}
+
+.type-POISON { background: #9333ea; color: #fff; }
+
+.type-STEEL { background: #64748b; color: #fff; }
+
+
+/* ==========================================================
+   UNLIMITED CHARACTER GRID SLOTS (AUTO-EXPAND & SCROLL)
+   ========================================================== */
+#starter-grid, .starter-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)) !important;
+  max-height: 225px !important;
+  overflow-y: auto !important;
+  padding-right: 4px;
+  align-content: start;
+}
+#starter-grid::-webkit-scrollbar, .starter-grid::-webkit-scrollbar {
+  width: 6px;
+}
+#starter-grid::-webkit-scrollbar-thumb, .starter-grid::-webkit-scrollbar-thumb {
+  background: #f59e0b;
+  border-radius: 4px;
+}
+
+/* ==========================================================
+   SISTEM ANIMASI EVOLUSI POKÉMON (GAYA POKÉROGUE)
+   ========================================================== */
+#evolution-modal {
+  background: rgba(15, 17, 23, 0.96) !important;
+  z-index: 9999 !important;
+}
+.evo-screen-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px;
+  box-sizing: border-box;
+  background: #2b2d31;
+  transition: background 0.45s ease;
+}
+.evo-screen-box.evo-completed-bg {
+  background: radial-gradient(circle, #fef9c3 0%, #dcfce7 65%, #bbf7d0 100%);
+}
+.evo-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.evo-aura-glow {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(186,230,253,0.45) 45%, rgba(255,255,255,0) 75%);
+  opacity: 0;
+  transform: scale(0.5);
+  pointer-events: none;
+}
+.evo-aura-glow.active {
+  animation: evoAuraPulse 1.8s ease-in-out infinite;
+}
+.evo-sprite {
+  width: 128px;
+  height: 128px;
+  image-rendering: pixelated;
+  z-index: 2;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.evo-sprite.evo-silhouette {
+  filter: brightness(0) invert(1) drop-shadow(0 0 14px #ffffff) !important;
+  animation: evoMorphPulse 0.42s alternate infinite;
+}
+.evo-sprite.evo-burst {
+  transform: scale(1.22);
+  filter: brightness(2.5) drop-shadow(0 0 22px #fef08a);
+}
+.evo-dialog-box {
+  width: 100%;
+  max-width: 720px;
+  min-height: 74px;
+  background: #1f232d;
+  color: #f8fafc;
+  border: 4px solid #ef4444;
+  outline: 3px solid #111827;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  line-height: 1.45;
+  box-sizing: border-box;
+  text-align: left;
+}
+@keyframes evoAuraPulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50%      { opacity: 1;    transform: scale(1.35); }
+}
+@keyframes evoMorphPulse {
+  0%   { transform: scale(0.92); }
+  100% { transform: scale(1.12); }
+}
+
+
+/* ==========================================================
+   UPGRADE KOIN TERSIMPAN, TOKO EVOLUSI & GALERI EVOLUSI
+   ========================================================== */
+.saved-coin-pill {
+  background: rgba(15, 23, 42, 0.88);
+  border: 2px solid #facc15;
+  color: #fef08a;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 0.88rem;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+.evo-gallery-btn, .battle-upgrade-btn {
+  background: linear-gradient(180deg, #f59e0b, #d97706);
+  color: #111827;
+  border: 2px solid #fef08a;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+.evo-gallery-btn:hover, .battle-upgrade-btn:hover {
+  background: linear-gradient(180deg, #fbbf24, #f59e0b);
+}
+.upgrade-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 14, 24, 0.88);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9500;
+  padding: 12px;
+}
+.upgrade-modal-overlay.hidden {
+  display: none !important;
+}
+.upgrade-panel {
+  background: #1e293b;
+  border: 3px solid #f59e0b;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 14px;
+  color: #f8fafc;
+  box-sizing: border-box;
+}
+.upgrade-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #334155;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+.evo-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.evo-item-card {
+  background: #0f172a;
+  border: 2px solid #334155;
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.evo-chain-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: rgba(30, 41, 59, 0.75);
+  border-radius: 6px;
+  padding: 6px;
+}
+.evo-chain-row img {
+  width: 54px;
+  height: 54px;
+  image-rendering: pixelated;
+}
+.evo-arrow {
+  font-size: 1.2rem;
+  color: #facc15;
+  font-weight: bold;
+}
+.buy-evo-btn {
+  background: #22c55e;
+  color: #052e16;
+  border: 2px solid #86efac;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+}
+.buy-evo-btn:disabled {
+  background: #475569;
+  color: #cbd5e1;
+  border-color: #64748b;
+  cursor: not-allowed;
+}
+.watch-evo-btn {
+  background: #38bdf8;
+  color: #082f49;
+  border: 2px solid #bae6fd;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+}
+.watch-evo-btn:hover {
+  background: #7dd3fc;
+}
+
+
+/* ==========================================================
+   PIXEL ART 64x64 ITEM BUFF SPRITES
+   ========================================================== */
+.item-sprite-64 {
+  width: 54px;
+  height: 54px;
+  image-rendering: pixelated;
+  margin: 2px auto;
+  display: block;
+}
+.held-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+}
+.held-item-mini-img {
+  width: 20px;
+  height: 20px;
+  image-rendering: pixelated;
+}
+
+/* FIX TAMPILAN GAMBAR ITEM PASIF */
+.item-sprite-64 {
+  width: 52px !important;
+  height: 52px !important;
+  image-rendering: pixelated;
+  display: block;
+  margin: 0 auto;
+}
+.held-badge {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px !important;
+}
+.held-item-mini-img {
+  width: 22px !important;
+  height: 22px !important;
+  image-rendering: pixelated;
+  display: inline-block;
+}
+
+
+/* ==========================================================
+   UPGRADE 5 SLOT TIM POKÉMON & PILIH MODE POKÉROGUE
+   ========================================================== */
+.party-slots {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px !important;
+}
+.party-slot {
+  width: 52px !important;
+  height: 52px !important;
+}
+.party-slot .slot-img {
+  width: 44px !important;
+  height: 44px !important;
+}
+.mode-select-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.mode-card {
+  background: #0f172a;
+  border: 2px solid #475569;
+  border-radius: 8px;
+  padding: 10px;
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.mode-card:hover {
+  border-color: #facc15;
+  transform: translateY(-2px);
+}
+.mode-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mode-badge {
+  font-size: 0.68rem;
+  font-weight: bold;
+  padding: 2px 7px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.mode-CLASSIC   { background: #2563eb; color: #fff; }
+.mode-ENDLESS   { background: #9333ea; color: #fff; }
+.mode-DAILY     { background: #d97706; color: #fff; }
+.mode-CHALLENGE { background: #dc2626; color: #fff; }
+.mode-pill-hud {
+  display: inline-block;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1.5px solid #38bdf8;
+  color: #bae6fd;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: bold;
+  margin-left: 6px;
+}
